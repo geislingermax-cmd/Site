@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Y2K Games · retro downloads</title>
+  <style>
+    /* ========== GLOBAL Y2K RESET ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Arial', 'Verdana', sans-serif;
+    }
+
+    body {
+      background: #0a0a1a;
+      background-image: 
+        linear-gradient(45deg, #001122 0%, #000000 100%),
+        repeating-linear-gradient(0deg, rgba(0,255,255,0.03) 0px, rgba(0,255,255,0.03) 2px, transparent 2px, transparent 8px);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    /* ========== MAIN Y2K CONTAINER ========== */
+    .y2k-shell {
+      max-width: 1280px;
+      width: 100%;
+      background: #1a1e2f;
+      border: 4px solid #3f4b7a;
+      border-radius: 24px 24px 16px 16px;
+      box-shadow: 
+        0 0 0 2px #000,
+        0 0 0 6px #4a5a9a,
+        0 0 30px #00ffff88,
+        inset 0 0 20px #00000080;
+      padding: 20px 24px 24px;
+      backdrop-filter: blur(2px);
+      transition: all 0.1s;
+    }
+
+    /* ========== HEADER / LOGO ========== */
+    .y2k-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px double #5f7fd0;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 2.8rem;
+      filter: drop-shadow(0 0 8px cyan);
+      background: #00000060;
+      border-radius: 50%;
+      padding: 6px 10px;
+      line-height: 1;
+    }
+
+    .site-name {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b7e4ff;
+      text-shadow: 
+        0 0 6px #00ffff,
+        0 0 12px #0088ff,
+        3px 3px 0 #1a1e2f,
+        5px 5px 0 #000000;
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      word-break: break-word;
+    }
+
+    .tagline {
+      background: #102030;
+      padding: 6px 16px;
+      border-radius: 30px;
+      color: #7fffd4;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid #00ffff88;
+      box-shadow: inset 0 0 6px black, 0 0 8px cyan;
+      font-weight: bold;
+    }
+
+    /* ========== TABS ========== */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+      background: #0c0f1c;
+      padding: 8px 12px;
+      border-radius: 48px;
+      border: 2px solid #3a4a7a;
+      box-shadow: inset 0 2px 8px #00000099, 0 2px 0 #4a6ab0;
+    }
+
+    .tab-btn {
+      background: #1f2740;
+      color: #aaccff;
+      border: 2px solid #4f5f8f;
+      border-radius: 40px;
+      padding: 10px 22px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0a0e1a, 0 0 12px #00ffff30;
+      transition: 0.08s linear;
+      font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    }
+
+    .tab-btn:hover {
+      background: #2f3b60;
+      color: #ffffff;
+      border-color: #6f8fe0;
+      box-shadow: 0 4px 0 #0a0e1a, 0 0 18px #00ffffaa;
+      transform: scale(1.02);
+    }
+
+    .tab-btn.active {
+      background: #3b4b7a;
+      color: #ffffb0;
+      border-color: #ffd966;
+      box-shadow: 0 4px 0 #0a0e1a, 0 0 22px #ffff00cc;
+      text-shadow: 0 0 6px yellow;
+    }
+
+    /* ========== TAB CONTENT PANELS ========== */
+    .tab-content {
+      display: none;
+      background: #101624;
+      border: 3px inset #4a5f9a;
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: inset 0 0 40px #000000cc, 0 0 0 2px #2f3f6f;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ========== LISTINGS (GAME / DOWNLOAD CARDS) ========== */
+    .listing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+      margin-top: 18px;
+    }
+
+    .listing-card {
+      background: #1e253b;
+      border: 3px solid #4f6ab0;
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 
+        0 8px 0 #0a0e1a,
+        0 0 0 1px #6f8fe0,
+        inset 0 0 20px #00000080;
+      transition: all 0.1s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .listing-card:hover {
+      transform: translateY(-3px);
+      border-color: #7faaff;
+      box-shadow: 
+        0 10px 0 #0a0e1a,
+        0 0 0 2px #b0d0ff,
+        0 0 30px #00ffff,
+        inset 0 0 20px #00000080;
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 6px #00aaff);
+    }
+
+    .card-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #e0f0ff;
+      text-shadow: 2px 2px 0 #0a1a2a, 0 0 10px #00ccff;
+      letter-spacing: 1px;
+      word-break: break-word;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      color: #bbd4ff;
+      font-size: 0.9rem;
+      margin: 8px 0 14px;
+      line-height: 1.4;
+      border-left: 3px solid #4f8fe0;
+      padding-left: 10px;
+      font-style: italic;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #9bb0e0;
+      margin-top: auto;
+      margin-bottom: 12px;
+      border-top: 1px dashed #4f5f8f;
+      padding-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .download-btn {
+      background: #1e2e4a;
+      border: 3px outset #5f8fdf;
+      border-radius: 40px;
+      padding: 12px 12px;
+      width: 100%;
+      font-weight: 900;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ffffd0;
+      text-shadow: 0 0 6px cyan;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0a0e1a, 0 0 12px #00ffff;
+      transition: 0.05s linear;
+      margin-top: 6px;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-family: 'Trebuchet MS', sans-serif;
+    }
+
+    .download-btn:hover {
+      background: #2f4a7a;
+      border-color: #b0d0ff;
+      box-shadow: 0 4px 0 #0a0e1a, 0 0 24px #00ffff;
+      color: #ffffff;
+      transform: scale(1.01);
+    }
+
+    .download-btn:active {
+      border-style: inset;
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0a0e1a;
+    }
+
+    /* ========== UTILITY ========== */
+    .section-title {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #b0d0ff;
+      text-shadow: 3px 3px 0 #002244, 0 0 16px cyan;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+      border-left: 8px solid #00ffff;
+      padding-left: 18px;
+      text-transform: uppercase;
+    }
+
+    .empty-message {
+      color: #6f7fa0;
+      font-style: italic;
+      text-align: center;
+      padding: 32px;
+      font-size: 1.2rem;
+      border: 2px dashed #3f4f7f;
+      border-radius: 20px;
+      background: #0a1020;
+    }
+
+    /* ========== FOOTER ========== */
+    .y2k-footer {
+      margin-top: 28px;
+      text-align: center;
+      color: #7f9fcf;
+      font-size: 0.75rem;
+      border-top: 2px solid #3f4f7f;
+      padding-top: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ========== CONFIG INFO (visible only in console) ========== */
+    .config-note {
+      font-size: 0.7rem;
+      color: #6f7fa0;
+      text-align: right;
+      margin-top: 8px;
+      font-family: monospace;
+    }
+
+    /* retro scrollbar */
+    ::-webkit-scrollbar {
+      width: 16px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0e1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f5f9f;
+      border: 3px solid #1a1e2f;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="y2k-shell" id="appShell">
+    <!-- ========== HEADER ========== -->
+    <div class="y2k-header">
+      <div class="site-brand">
+        <span class="logo-icon">💾</span>
+        <span class="site-name" id="siteNameDisplay">Y2K GAMES</span>
+      </div>
+      <div class="tagline" id="taglineDisplay">RETRO DOWNLOADS</div>
+    </div>
+
+    <!-- ========== TAB BAR ========== -->
+    <div class="tab-bar" id="tabBar">
+      <!-- Tabs will be injected via JS from CONFIG.tabs -->
+    </div>
+
+    <!-- ========== TAB CONTENT CONTAINER ========== -->
+    <div id="tabContentContainer">
+      <!-- Panels will be injected via JS -->
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <div class="y2k-footer">
+      <span id="footerCopyright">© 2025 Y2K GAMES</span> · 
+      <span>ALL YOUR BASE ARE BELONG TO US</span>
+    </div>
+  </div>
+
+  <script>
+    // ================================================================
+    //  🔧 CONFIG SECTION — EDIT EVERYTHING HERE 🔧
+    // ================================================================
+    const CONFIG = {
+      // --- Site identity ---
+      siteName: "Y2K GAMES",
+      tagline: "RETRO DOWNLOADS",
+      footerCopyright: "© 2025 Y2K GAMES · EST. 1999",
+
+      // --- TABS: define your tabs and content ---
+      tabs: [
+        {
+          id: "games",
+          label: "🎮 GAMES",
+          // Each item: { icon, title, description, meta, downloadUrl, downloadLabel }
+          listings: [
+            {
+              icon: "🕹️",
+              title: "NEON RUNNER",
+              description: "Cyberpunk endless runner with synthwave beats. Dodge lasers, collect data chips.",
+              meta: "v1.2 · 42 MB · Win/Mac",
+              downloadUrl: "https://example.com/neon-runner.zip",
+              downloadLabel: "⬇ DOWNLOAD"
+            },
+            {
+              icon: "👾",
+              title: "PIXEL INVADERS",
+              description: "Classic arcade shooter remastered for the Y2K era. 8-bit chaos!",
+              meta: "v2.0 · 18 MB · Win",
+              downloadUrl: "https://example.com/pixel-invaders.zip",
+              downloadLabel: "⬇ DOWNLOAD"
+            },
+            {
+              icon: "🚀",
+              title: "STAR TRADER",
+              description: "Trade, fight, and explore a retro-futuristic galaxy. Build your empire.",
+              meta: "v0.9 beta · 110 MB · Win/Mac/Linux",
+              downloadUrl: "https://example.com/star-trader.zip",
+              downloadLabel: "⬇ DOWNLOAD"
+            },
+            {
+              icon: "🧩",
+              title: "GLITCH PUZZLE",
+              description: "Mind-bending puzzles with a glitch aesthetic. 100+ levels.",
+              meta: "v1.0 · 32 MB · Win/Mac",
+              downloadUrl: "https://example.com/glitch-puzzle.zip",
+              downloadLabel: "⬇ DOWNLOAD"
+            }
+          ]
+        },
+        {
+          id: "demos",
+          label: "📀 DEMOS",
+          listings: [
+            {
+              icon: "🎵",
+              title: "SYNTHWAVE DEMO",
+              description: "Interactive music visualizer demo. Just for fun!",
+              meta: "v0.5 · 7 MB · Web",
+              downloadUrl: "https://example.com/synthwave-demo.zip",
+              downloadLabel: "⬇ DOWNLOAD"
+            },
+            {
+              icon: "📼",
+              title: "VHS FILTER DEMO",
+              description: "Apply VHS glitch effects to your videos. Retro style!",
+              meta: "v0.3 · 15 MB · Win",
+              downloadUrl: "https://example.com/vhs-demo.zip",
+              downloadLabel: "⬇ DOWNLOAD"
+            }
+          ]
+        },
+        {
+          id: "extras",
+          label: "✨ EXTRAS",
+          listings: [
+            {
+              icon: "🎨",
+              title: "WALLPAPER PACK",
+              description: "10 Y2K-style desktop wallpapers. 4K resolution.",
+              meta: "FREE · 45 MB",
+              downloadUrl: "https://example.com/wallpapers.zip",
+              downloadLabel: "⬇ DOWNLOAD"
+            },
+            {
+              icon: "🔊",
+              title: "SOUND FONT",
+              description: "Retro UI sound effects for your projects.",
+              meta: "v1.0 · 12 MB",
+              downloadUrl: "https://example.com/soundfont.zip",
+              downloadLabel: "⬇ DOWNLOAD"
+            }
+          ]
+        }
+      ]
+    };
+
+    // ================================================================
+    //  ⚙️ RENDERING LOGIC (no need to edit below unless you want to)
+    // ================================================================
+
+    // --- Apply site identity from CONFIG ---
+    function applySiteIdentity() {
+      document.getElementById('siteNameDisplay').textContent = CONFIG.siteName;
+      document.getElementById('taglineDisplay').textContent = CONFIG.tagline;
+      document.getElementById('footerCopyright').textContent = CONFIG.footerCopyright;
+      // update title
+      document.title = CONFIG.siteName + ' · retro downloads';
+    }
+
+    // --- Render tabs and content panels ---
+    function renderTabsAndContent() {
+      const tabBar = document.getElementById('tabBar');
+      const contentContainer = document.getElementById('tabContentContainer');
+      tabBar.innerHTML = '';
+      contentContainer.innerHTML = '';
+
+      // loop through each tab config
+      CONFIG.tabs.forEach((tab, index) => {
+        // --- create tab button ---
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (index === 0 ? ' active' : ''); // first tab active by default
+        btn.textContent = tab.label;
+        btn.dataset.tabId = tab.id;
+        btn.addEventListener('click', () => switchTab(tab.id));
+        tabBar.appendChild(btn);
+
+        // --- create content panel ---
+        const panel = document.createElement('div');
+        panel.className = 'tab-content' + (index === 0 ? ' active' : '');
+        panel.id = 'panel-' + tab.id;
+
+        // panel heading (optional but nice)
+        const heading = document.createElement('div');
+        heading.className = 'section-title';
+        heading.textContent = tab.label.replace(/[^a-zA-Z0-9 ]/g, '').trim() || 'LISTINGS';
+        panel.appendChild(heading);
+
+        // listings grid
+        const grid = document.createElement('div');
+        grid.className = 'listing-grid';
+
+        if (tab.listings && tab.listings.length > 0) {
+          tab.listings.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'listing-card';
+
+            // icon
+            const iconSpan = document.createElement('div');
+            iconSpan.className = 'card-icon';
+            iconSpan.textContent = item.icon || '📦';
+            card.appendChild(iconSpan);
+
+            // title
+            const titleEl = document.createElement('div');
+            titleEl.className = 'card-title';
+            titleEl.textContent = item.title || 'UNTITLED';
+            card.appendChild(titleEl);
+
+            // description
+            const descEl = document.createElement('div');
+            descEl.className = 'card-desc';
+            descEl.textContent = item.description || 'No description.';
+            card.appendChild(descEl);
+
+            // meta
+            const metaEl = document.createElement('div');
+            metaEl.className = 'card-meta';
+            metaEl.textContent = item.meta || '—';
+            card.appendChild(metaEl);
+
+            // download button (as anchor)
+            const dlBtn = document.createElement('a');
+            dlBtn.className = 'download-btn';
+            dlBtn.href = item.downloadUrl || '#';
+            dlBtn.textContent = item.downloadLabel || '⬇ DOWNLOAD';
+            dlBtn.setAttribute('target', '_blank');
+            dlBtn.setAttribute('rel', 'noopener noreferrer');
+            // optional: if you want to prevent navigation for placeholder links
+            if (!item.downloadUrl || item.downloadUrl === '#') {
+              dlBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('🔔 Download URL not set — edit the CONFIG section.');
+              });
+            }
+            card.appendChild(dlBtn);
+
+            grid.appendChild(card);
+          });
+        } else {
+          // empty message if no listings
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'empty-message';
+          emptyDiv.textContent = '✨ NO ITEMS YET — ADD LISTINGS IN CONFIG ✨';
+          grid.appendChild(emptyDiv);
+        }
+
+        panel.appendChild(grid);
+        contentContainer.appendChild(panel);
+      });
+
+      // initialize first tab as active (already set classes, but ensure)
+      if (CONFIG.tabs.length > 0) {
+        // everything is fine
+      } else {
+        // fallback if no tabs defined
+        const fallbackBtn = document.createElement('button');
+        fallbackBtn.className = 'tab-btn active';
+        fallbackBtn.textContent = 'HOME';
+        tabBar.appendChild(fallbackBtn);
+        const fallbackPanel = document.createElement('div');
+        fallbackPanel.className = 'tab-content active';
+        fallbackPanel.innerHTML = '<div class="empty-message">ADD TABS IN CONFIG</div>';
+        contentContainer.appendChild(fallbackPanel);
+      }
+    }
+
+    // --- Tab switching ---
+    function switchTab(tabId) {
+      // update buttons
+      const allBtns = document.querySelectorAll('.tab-btn');
+      allBtns.forEach(btn => {
+        if (btn.dataset.tabId === tabId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // update panels
+      const allPanels = document.querySelectorAll('.tab-content');
+      allPanels.forEach(panel => {
+        if (panel.id === 'panel-' + tabId) {
+          panel.classList.add('active');
+        } else {
+          panel.classList.remove('active');
+        }
+      });
+    }
+
+    // --- Boot ---
+    function init() {
+      applySiteIdentity();
+      renderTabsAndContent();
+
+      // add a little retro console greeting
+      console.log('%c💾 Y2K GAMES 💾', 'font-size: 16px; background: black; color: cyan; padding: 4px;');
+      console.log('%cEdit the CONFIG object in the script to change site name, tabs, and listings.', 'color: #b0d0ff;');
+    }
+
+    // run
+    init();
+  </script>
+</body>
+</html>
